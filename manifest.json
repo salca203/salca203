@@ -1,0 +1,21 @@
+{
+  "name": "Spielezimmer",
+  "short_name": "Spielezimmer",
+  "description": "Spiele für ein Gerät, allein, gegen den Computer oder zu zweit. Ohne Ton, ohne Anmeldung, ohne Tracking.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#130f26",
+  "theme_color": "#0d0b21",
+  "lang": "de",
+  "dir": "ltr",
+  "categories": ["games", "entertainment", "puzzle"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎲%3C/text%3E%3C/svg%3E",
+      "sizes": "100x100",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

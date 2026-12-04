@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src wss://spielezimmer-relay.claaswilkens.workers.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d0b21"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spielezimmer"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎲%3C/text%3E%3C/svg%3E"><title>Spielezimmer</title><meta name="description" content="Spielezimmer: Spiele für ein Gerät, allein, gegen den Computer oder zu zweit. Ohne Ton, ohne Anmeldung, ohne Tracking."><style>
-*{-webkit-touch-callout:none;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+<!DOCTYPE html><html lang="de" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src wss://spielezimmer-relay.claaswilkens.workers.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d0b21"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spielezimmer"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎲%3C/text%3E%3C/svg%3E"><title>Spielezimmer</title><meta name="description" content="Spielezimmer: Spiele für ein Gerät, allein, gegen den Computer oder zu zweit. Ohne Ton, ohne Anmeldung, ohne Tracking."><style>
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip:focus{position:static;width:auto;height:auto;padding:8px 14px;background:#ffd166;color:#14213d;font-weight:800;z-index:10000;left:auto;top:auto}*{-webkit-touch-callout:none;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 body{margin:0;font:600 18px ui-rounded,system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left))}
 h1{font-size:34px;margin:18px 0 12px}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
@@ -752,8 +752,8 @@ body.play #app{padding-bottom:max(24px,env(safe-area-inset-bottom))}
 .chnm b{font-size:19px}
 .chmv span{font-size:19px}
 }
-</style></head>
-<body><div id="main"><div id="app"></div></div><nav id="tab" aria-label="Hauptmenü"></nav><div id="modal" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+<link rel="manifest" href="manifest.json"></style></head>
+<body><a href="#app" class="skip">Zum Inhalt springen</a><div id="main"><div id="app" role="main" aria-label="Spiele"></div></div><nav id="tab" aria-label="Hauptmenü"></nav><div id="modal" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
 <noscript><p style="padding:20px;font:18px sans-serif">Für das Spielezimmer wird JavaScript benötigt.</p></noscript>
 
 <div id="legal" hidden></div>
@@ -1126,8 +1126,8 @@ return({neu:so('neu',A.filter(g=>F(g).includes('n'))),zwei:A.filter(g=>META[g.n]
 const tag=g=>{const r=RULES[g.n]||'',m=r.match(/^[^.!?]*[.!?]/);return m?m[0]:r};
 function cv(g,c){const d=$('div','cv '+(c||'')),i=new Image();i.decoding='async';i.alt='';i.src=THUMBS[g.id]||'data:,';i.onerror=()=>{i.remove();d.insertAdjacentHTML('afterbegin',thumb(g))};d.append(i);return d}
 const act=(e,f)=>{e.tabIndex=0;e.onclick=f;e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();f()}}};
-function row(g){const r=$('div','rw');r.setAttribute('role','button');r.append(cv(g,'zrc'),$('div','rt',`<b>${g.n}</b><span>${tag(g)}</span>`),$('div','rp',li('play',17)));act(r,()=>setup(g));return r}
-function sq(g){const d=$('div','zsq');d.append(cv(g),$('b',0,g.n));act(d,()=>setup(g));return d}
+function row(g){const r=$('div','rw');r.setAttribute('role','button');r.setAttribute('aria-label',g.n);r.append(cv(g,'zrc'),$('div','rt',`<b>${g.n}</b><span>${tag(g)}</span>`),$('div','rp',li('play',17)));act(r,()=>setup(g));return r}
+function sq(g){const d=$('div','zsq');d.setAttribute('aria-label',g.n);d.append(cv(g),$('b',0,g.n));act(d,()=>setup(g));return d}
 const sbtn=()=>{const b=$('button','ib',li('search'));b.setAttribute('aria-label','Suchen');b.onclick=()=>{QS='';menu('such')};return b};
 function hdr(o){const h=$('header','hd');if(o.back){const b=$('button','ib',li('back'));b.setAttribute('aria-label','Zurück');b.onclick=o.back;h.append(b)}
 if(o.wm)h.append($('div','wm','Spiele<b>zimmer</b>'));else h.append($('h1',o.l?'l':'',o.t||''));h.append(o.right||sbtn());return h}
@@ -1136,7 +1136,7 @@ const rowOf=l=>{const r=$('div','hr');l.forEach(g=>r.append(sq(g)));return r};
 const empty=(i,t,s)=>$('div','em',`${li(i,44)}<b>${t}</b>${s}`);
 const prevOr=v=>PRV&&PRV!=v&&PRV!='such'?PRV:'home';
 const TABS=[['home','home','Home'],['kat','grid','Kategorien'],['fav','heart','Favoriten'],['mehr','menu','Mehr']];
-function tabs(v){const a=v=='home'||['neu','zwei','top','rec','such'].includes(v)?'home':v.startsWith('c:')||v=='kat'?'kat':v,t=$id('tab');t.innerHTML='';TABS.forEach(([k,i,l])=>{const b=$('button','ztb'+(a==k?' on':''),li(i,24)+`<span>${l}</span>`);b.onclick=()=>{if(location.hash)location.hash='';menu(k)};t.append(b)})}
+function tabs(v){const a=v=='home'||['neu','zwei','top','rec','such'].includes(v)?'home':v.startsWith('c:')||v=='kat'?'kat':v,t=$id('tab');t.innerHTML='';TABS.forEach(([k,i,l])=>{const b=$('button','ztb'+(a==k?' on':''),li(i,24)+`<span>${l}</span>`);b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',a==k?'true':'false');b.onclick=()=>{if(location.hash)location.hash='';menu(k)};t.append(b)})}
 function menu(v){if(typeof v!='string')v=VIEW;if(v!=VIEW)PRV=VIEW;VIEW=v;DET=0;clear();document.body.classList.remove('play');scrollTo(0,0);tabs(v);const pg=$('div','pg');app.append(pg);
 ({home,kat,fav:favs,mehr,such:srch})[v]?({home,kat,fav:favs,mehr,such:srch})[v](pg):lst(pg,v);if(RS){RS=0;const y=SCRY[v]||0;if(y)requestAnimationFrame(()=>scrollTo(0,y))}}
 function home(pg){pg.append(hdr({wm:1}));
@@ -1186,7 +1186,8 @@ return `<h2>📖 Anleitung</h2><p><b>Ziel:</b> ${h.z||RULES[g.n]||''}</p>`+sec('
 function helpModal(n){const g=GAMES.find(z=>z.n==n);if(!g)return;const d=$('div','hb',helpHTML(g)),b=$('button','start','Verstanden');b.onclick=()=>md.hidden=true;const w=$('div');w.append(d,b);modal(w)}
 // Spiel-Startseite: Kopfbereich mit Vorschaubild, nur sinnvolle Einstellungen, großer Startknopf, Anleitung zum Aufklappen
 const optVisible=(k,label,o,id)=>{if(id=='tipp-tempo'){if(k=='l')return o.m!=1;if(k=='t')return o.m==1}if(k=='d'&&/Computer/.test(label))return o.m!=2&&!(o.m==3&&(id=='schiffe-versenken'||id=='poker'));if(k=='rot'||k=='sit')return o.m==2;return true};
-function setup(x){if(!DET){BK=VIEW;DET=1;SCRY[VIEW]=scrollY}clear();document.body.classList.remove('play');scrollTo(0,0);tabs(BK);
+function setTitle(t,d){document.title=t;const m=document.querySelector('meta[name="description"]');if(m)m.content=d||t;if(history.pushState)history.pushState({t:t,d:d},t,'/spiele/'+encodeURIComponent(t.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
+function setup(x){if(!DET){BK=VIEW;DET=1;SCRY[VIEW]=scrollY}clear();document.body.classList.remove('play');scrollTo(0,0);tabs(BK);setTitle(x.n,RULES[x.n]||'');
 const M=META[x.n],pg=$('div','pg zdt'),cat=K['c:'+M[0]]||K.neu;app.append(pg);
 const hv=$('button','ib'+(FAV.includes(x.n)?' on':''),li('heart',24));hv.setAttribute('aria-label','Favorit');hv.onclick=()=>{const i=FAV.indexOf(x.n);if(i<0)FAV.push(x.n);else FAV.splice(i,1);sv('fav',FAV);hv.classList.toggle('on',i<0)};
 pg.append(hdr({back:()=>{RS=1;menu(BK)},right:hv}));
@@ -5124,11 +5125,14 @@ o:[['d','Schwierigkeit',[['Leicht',0],['Mittel',1],['Schwer',2]],1]],f:felsen});
 
 </script>
 <script>
-(function(){GAMES.sort((a,b)=>GAME_IDS.indexOf(a.id)-GAME_IDS.indexOf(b.id));menu('home');if(!ld('seen',0))welcome()})();
+addEventListener('popstate',()=>{const p=location.pathname;if(p==='/'){menu('home');document.title='Spielezimmer'}});(function(){GAMES.sort((a,b)=>GAME_IDS.indexOf(a.id)-GAME_IDS.indexOf(b.id));menu('home');if(!ld('seen',0))welcome()})();
 </script>
 <script>
 (function(){const L=document.getElementById('legal');function r(){const h=location.hash.slice(1),t=document.getElementById('t-'+h);
 if(t&&(h=='impressum'||h=='datenschutz')){L.innerHTML=t.innerHTML;L.hidden=false;document.body.style.overflow='hidden';L.scrollTop=0}else{L.hidden=true;document.body.style.overflow=''}}
 addEventListener('hashchange',r);r()})();
+</script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'/'}).then(()=>{}).catch(e=>{})}
 </script>
 </body></html>
