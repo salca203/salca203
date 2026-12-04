@@ -291,17 +291,30 @@ body{padding:0}.legal{max-width:720px;margin:0 auto;padding:16px 18px 40px;font-
 .ln:hover{background:#5b4ec0}
 .bx{display:grid;place-items:center;font-style:normal;font-size:min(8vw,46px);line-height:1}
 /* ---- Würfelkönig ---- */
-.kn{display:grid;gap:16px;max-width:900px;margin:10px auto}
-.kd{display:flex;flex-direction:column;align-items:center;gap:12px}
-.kd small{opacity:.7;font-weight:500}
-.dice{display:flex;gap:min(2vw,10px);justify-content:center}
-.dc{width:min(16vw,84px);aspect-ratio:1;padding:0;border-radius:16px;background:#f4f1ff;color:#14213d;font-size:min(14vw,74px);line-height:1;box-shadow:0 4px 0 #0005}
-.dc.h{background:var(--y);transform:translateY(-6px)}
-.kt{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:16px}
-.kt td,.kt th{padding:7px 12px;text-align:center;border-bottom:1px solid var(--line)}
-.kt td:first-child{text-align:left}
-.kt td.pk{background:#2d6a4f;font-weight:900;cursor:pointer}
-@media(min-aspect-ratio:5/4){.kn{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+.kn{display:grid;gap:18px;max-width:900px;margin:10px auto}
+.kd{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 12px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kd .cur{font:900 min(7vw,28px) ui-rounded,system-ui,sans-serif;color:var(--fg);letter-spacing:.02em}
+.kd small{opacity:.75;font-weight:600;font-size:14px}
+.dice{display:flex;gap:min(2.5vw,12px);justify-content:center;flex-wrap:wrap;padding:8px 0}
+.dc{width:min(15vw,88px);height:min(15vw,88px);border-radius:20px;background:#1b143d;color:#f2effc;font-size:min(12vw,62px);line-height:1;display:grid;place-items:center;border:2px solid #3b3270;box-shadow:0 8px 0 #0005,0 4px 12px rgba(0,0,0,.35);transition:all .15s cubic-bezier(.2,1.7,.5,1);position:relative;overflow:hidden}
+.dc::after{content:'';position:absolute;inset:2px;border-radius:16px;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.dc.h{background:var(--y);color:#14102e;box-shadow:0 8px 0 #b45309,0 4px 12px rgba(255,209,102,.3);transform:translateY(-8px) scale(1.05);border-color:#d97706}
+.dc.h::after{border-color:rgba(255,209,102,.35)}
+.dc:active:not(.h){transform:scale(.94);box-shadow:0 4px 0 #0005}
+.kt{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kt th{background:var(--card);color:var(--fg);font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-size:12px;padding:10px 12px;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:2}
+.kt td{padding:10px 12px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);transition:background .15s,color .15s}
+.kt td:first-child{text-align:left;font-weight:700;color:#c9bfff;padding-left:16px}
+.kt tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.kt td.pk{background:var(--y);color:#14102e;font-weight:900;cursor:pointer;box-shadow:inset 0 0 0 2px #d97706}
+.kt td.pk:hover{background:#fbbf24}
+.kt td.pk:active{transform:scale(.97)}
+.kt tr:last-child td{background:#16112e;font-weight:900;border-top:2px solid var(--line);color:#f2effc}
+.kt td.empty{color:rgba(242,239,252,.35);font-style:italic}
+.start{font-size:17px;padding:12px 24px;border-radius:12px;background:linear-gradient(180deg,var(--y),#f59e0b);color:#14102e;font-weight:900;box-shadow:0 4px 0 #b45309;transition:all .1s}
+.start:active{transform:translateY(2px);box-shadow:0 2px 0 #b45309}
+.start:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+@media(min-aspect-ratio:5/4){.kn{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start;gap:24px}}
 /* ---- Galgenmännchen ---- */
 .hm{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
 .hm svg{width:min(42vw,170px);height:auto;color:#ffd166}
