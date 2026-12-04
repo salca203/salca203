@@ -1,4 +1,4 @@
-const CACHE = 'spielezimmer-v1';
+const CACHE = 'spielezimmer-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -14,8 +14,6 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
   e.respondWith(
     caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
