@@ -1187,6 +1187,7 @@ function helpModal(n){const g=GAMES.find(z=>z.n==n);if(!g)return;const d=$('div'
 // Spiel-Startseite: Kopfbereich mit Vorschaubild, nur sinnvolle Einstellungen, großer Startknopf, Anleitung zum Aufklappen
 const optVisible=(k,label,o,id)=>{if(id=='tipp-tempo'){if(k=='l')return o.m!=1;if(k=='t')return o.m==1}if(k=='d'&&/Computer/.test(label))return o.m!=2&&!(o.m==3&&(id=='schiffe-versenken'||id=='poker'));if(k=='rot'||k=='sit')return o.m==2;return true};
 function setTitle(t,d){document.title=t;const m=document.querySelector('meta[name="description"]');if(m)m.content=d||t;if(history.pushState)history.pushState({t:t,d:d},t,'/spiele/'+encodeURIComponent(t.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
+}
 function setup(x){if(!DET){BK=VIEW;DET=1;SCRY[VIEW]=scrollY}clear();document.body.classList.remove('play');scrollTo(0,0);tabs(BK);setTitle(x.n,RULES[x.n]||'');
 const M=META[x.n],pg=$('div','pg zdt'),cat=K['c:'+M[0]]||K.neu;app.append(pg);
 const hv=$('button','ib'+(FAV.includes(x.n)?' on':''),li('heart',24));hv.setAttribute('aria-label','Favorit');hv.onclick=()=>{const i=FAV.indexOf(x.n);if(i<0)FAV.push(x.n);else FAV.splice(i,1);sv('fav',FAV);hv.classList.toggle('on',i<0)};
