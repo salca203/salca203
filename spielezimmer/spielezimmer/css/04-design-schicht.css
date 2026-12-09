@@ -1,0 +1,68 @@
+/* ===== Design-Schicht „Feinschliff": einheitliche Oberfläche, weichere Bewegung ===== */
+:root{--spr:cubic-bezier(.34,1.4,.5,1);--eo:cubic-bezier(.16,1,.3,1);--glass:#ffffff0f;--hair:#ffffff14;--sh1:0 8px 22px #0003,inset 0 1px 0 #ffffff12;--sh2:0 18px 40px #0006}
+/* Hintergrund: langsam treibende Lichtfelder (nur Transform, im Spiel aus) */
+body:not(.play)::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(38% 28% at 18% 12%,#5b2fd85c,transparent 70%),radial-gradient(34% 26% at 86% 22%,#c026d33d,transparent 70%),radial-gradient(40% 30% at 55% 96%,#2563eb33,transparent 70%);animation:aur 32s ease-in-out infinite alternate;will-change:transform}
+body.play::before{display:none}
+@keyframes aur{to{transform:translate3d(5%,3%,0) scale(1.1) rotate(3deg)}}
+/* Eintritts-Animation (gestaffelt, nur Transform und Deckkraft) */
+.rvl{animation:rvin .7s var(--eo) var(--d,0ms) backwards paused}
+.rvl.go{animation-play-state:running}
+@keyframes rvin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.cv img{animation:imgin .6s ease backwards}
+@keyframes imgin{from{opacity:0}}
+/* Kopfzeile: vollflächig, bekommt beim Scrollen Kante und Schatten */
+.pg .hd{margin:0 calc(-1*var(--px));padding-left:var(--px);padding-right:var(--px);transition:background-color .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+.pg .hd.sc{background:linear-gradient(#0d0b21e6,#0d0b21d0);border-bottom-color:var(--hair);box-shadow:0 12px 30px #0005}
+.ib{border:1px solid var(--hair);transition:transform .3s var(--spr),background-color .25s}
+.ib:active{transform:scale(.9)}
+@media(hover:hover){.ib:hover{background:#ffffff1f}}
+/* Abschnittstitel mit Akzent */
+.sh h2::before{content:"";display:inline-block;width:4px;height:.85em;border-radius:3px;margin-right:10px;background:var(--zg);vertical-align:-.06em}
+.zxh h2::before{content:"";display:inline-block;width:4px;height:.85em;border-radius:3px;margin-right:10px;background:var(--zg);vertical-align:-.06em}
+.al{transition:opacity .2s,transform .3s var(--spr)}.al:active{opacity:.6;transform:translateX(2px)}
+/* Karten: einheitliche Oberfläche, federndes Antippen, Hover-Anheben nur mit Maus */
+.rw,.ztl,.zkc,.mr,.an{box-shadow:var(--sh1);transition:transform .4s var(--spr),box-shadow .35s,background .3s,border-color .3s}
+.zsq{transition:transform .4s var(--spr)}
+.zsq .cv{box-shadow:0 10px 24px #0006,inset 0 0 0 1px #ffffff10;transition:transform .4s var(--spr),box-shadow .35s}
+.rw:active,.ztl:active,.zkc:active,.mr:active{transform:scale(.97);transition-duration:.12s}
+.zsq:active{transform:scale(.95);transition-duration:.12s}
+@media(hover:hover){.rw:hover,.zkc:hover,.mr:hover{transform:translateY(-3px);box-shadow:0 16px 32px #0006,inset 0 1px 0 #ffffff1a;border-color:#ffffff22}.ztl:hover{transform:translateY(-4px);box-shadow:0 16px 30px #0006}.zsq:hover .cv{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 30px #000a}}
+.rp{transition:transform .4s var(--spr),background-color .25s}.rw:hover .rp,.rw:active .rp{background:#8b5cf6;border-color:#a78bfa}.rw:active .rp{transform:scale(1.12)}
+/* Hauptknopf: Lichtglanz */
+.pb{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--spr),box-shadow .3s}
+.pb:active{transform:scale(.96)}
+.pb.zbig::after,.hst .pb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 32%,#ffffff38 50%,transparent 68%);transform:translateX(-130%);animation:shine 5s ease-in-out 1.4s infinite}
+@keyframes shine{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+/* Hero-Karussell: sanfter Kamerazoom */
+.zht{border:1px solid var(--hair)}
+.hsl .cv.hbg img,.hsl .cv.hbg svg{animation:kb 16s ease-in-out infinite alternate;transform-origin:72% 40%}
+@keyframes kb{to{transform:scale(1.09)}}
+.hdots i{transition:width .45s var(--spr),background-color .3s}
+/* Tab-Leiste: gleitender Marker */
+#tab{box-shadow:0 -10px 30px #0004}
+@media(min-width:900px){#tab{box-shadow:0 18px 44px #000a,inset 0 1px 0 #ffffff14}}
+.tbi{position:absolute;left:0;top:5px;bottom:5px;z-index:0;border-radius:22px;pointer-events:none;background:linear-gradient(180deg,#8b5cf633,#7c3aed1c);box-shadow:inset 0 0 0 1px #a78bfa38,0 6px 18px #6a2ae033;transition:transform .55s var(--spr),width .45s var(--eo)}
+.tbi.ini{transition:none}
+.ztb{position:relative;z-index:1}
+/* Spiel-Startseite */
+.op button{transition:background-color .25s,border-color .25s,transform .4s var(--spr),box-shadow .3s}
+.op button:active{transform:scale(.94)}
+.op .on{box-shadow:0 8px 20px #7c3aed66;transform:translateY(-1px)}
+.dcv{transition:transform .6s var(--eo)}
+.an[open] .hb{animation:rvin .45s var(--eo) backwards}
+.zmc{transition:transform .3s var(--spr)}
+/* Spiel-Kopfleiste (für alle Spiele gleich) */
+.bar .sm{background:#ffffff12;border:1px solid var(--hair);border-radius:14px;min-height:44px;padding:9px 16px;font-weight:700;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s var(--spr),background-color .2s}
+.bar .sm:active{transform:scale(.93);background:#ffffff1f}
+.bar .st{font-weight:700;font-variant-numeric:tabular-nums;color:#ece9ff;letter-spacing:.005em}
+/* Ergebnis-Dialog */
+.endcard{box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff1c}
+.endsc{border:1px solid var(--hair)}
+/* Willkommen: gestaffelter Auftritt */
+.zwc>*{animation:rvin .9s var(--eo) backwards}
+.zwc>*:nth-child(1){animation-delay:.05s}.zwc>*:nth-child(2){animation-delay:.14s}.zwc>*:nth-child(3){animation-delay:.22s}.zwc>*:nth-child(4){animation-delay:.5s}.zwc>*:nth-child(5){animation-delay:.62s}
+.wf li{animation:rvin .8s var(--eo) backwards}.wf li:nth-child(1){animation-delay:.3s}.wf li:nth-child(2){animation-delay:.4s}.wf li:nth-child(3){animation-delay:.5s}
+/* Größere Bildschirme (iPad quer): mehr Platz nutzen */
+@media(min-width:1100px){.pg{max-width:1280px}.ls{grid-template-columns:repeat(3,minmax(0,1fr))}.hsl{height:clamp(240px,30vw,340px)}.zsq{flex-basis:188px}}
+@media(prefers-reduced-motion:reduce){.rvl,.zwc>*,.wf li,.hsl .cv.hbg img,.hsl .cv.hbg svg,.cv img,.an[open] .hb{animation:none!important}body::before{animation:none}.pb::after{display:none}.tbi{transition:none}}
+

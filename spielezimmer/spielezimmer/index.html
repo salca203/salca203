@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src wss://spielezimmer-relay.claaswilkens.workers.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d0b21"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spielezimmer"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎲%3C/text%3E%3C/svg%3E"><title>Spielezimmer</title><meta name="description" content="Spielezimmer: Spiele für ein Gerät, allein, gegen den Computer oder zu zweit. Ohne Ton, ohne Anmeldung, ohne Tracking.">
+<link rel="stylesheet" href="css/01-basis.css?v=31">
+<link rel="stylesheet" href="css/02-oberflaeche.css?v=31">
+<link rel="stylesheet" href="css/03-ipad-feinschliff.css?v=31">
+<link rel="stylesheet" href="css/04-design-schicht.css?v=31">
+<link rel="stylesheet" href="css/05-bedienung.css?v=31">
+<link rel="stylesheet" href="css/06-farbschwaeche.css?v=31">
+<link rel="stylesheet" href="css/07-typografie.css?v=31">
+</head>
+<body><div id="main"><div id="app"></div></div><nav id="tab" aria-label="Hauptmenü"></nav><div id="modal" role="dialog" aria-modal="true" aria-label="Dialog" hidden></div>
+<noscript><p style="padding:20px;font:18px sans-serif">Für das Spielezimmer wird JavaScript benötigt.</p></noscript>
+
+<div id="legal" hidden></div>
+<template id="t-impressum"><main class="legal"><p><a href="#">← Zurück zu den Spielen</a></p><h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2><p><mark>[Vor- und Nachname]</mark><br><mark>[Straße und Hausnummer]</mark><br><mark>[PLZ Ort]</mark><br>Deutschland</p>
+<h2>Kontakt</h2><p>E-Mail: <mark>[E-Mail-Adresse]</mark><br>Telefon: <mark>[Telefonnummer]</mark></p>
+<h2>Haftung für Inhalte</h2><p>Die Inhalte dieser Seite werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden. Als Diensteanbieter bin ich nach § 7 Abs. 1 DDG für eigene Inhalte auf dieser Seite nach den allgemeinen Gesetzen verantwortlich. Nach den §§ 8 bis 10 DDG bin ich nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Bei Bekanntwerden von Rechtsverletzungen entferne ich die betroffenen Inhalte umgehend.</p>
+<h2>Haftung für Links</h2><p>Diese Seite enthält keine Links zu externen Webseiten.</p>
+<h2>Urheberrecht</h2><p>Die Inhalte und der Quellcode dieser Seite unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung.</p><p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p></main></template>
+<template id="t-datenschutz"><main class="legal"><p><a href="#">← Zurück zu den Spielen</a></p><h1>Datenschutzerklärung</h1>
+<h2>1. Verantwortlicher</h2><p><mark>[Vor- und Nachname]</mark>, <mark>[Straße und Hausnummer]</mark>, <mark>[PLZ Ort]</mark>, Deutschland<br>E-Mail: <mark>[E-Mail-Adresse]</mark></p>
+<h2>2. Das Wichtigste in Kürze</h2><p>Diese Seite erhebt selbst keine personenbezogenen Daten. Es gibt keine Registrierung auf einem Server, keine Formulare mit Datenübertragung, keine Cookies, keine Statistik- oder Werbedienste und keine von fremden Servern geladenen Schriftarten, Skripte oder Bilder. Alle Spiele laufen vollständig in Ihrem Browser. Eingaben, etwa das geheime Wort beim Galgenmännchen, verlassen Ihr Gerät nicht. Außer den in Punkt 4 genannten Angaben wird nichts auf Ihrem Gerät gespeichert.</p>
+<h2>3. Hosting bei GitHub Pages</h2><p>Die Seite wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei sowie Angaben zu Browser und Betriebssystem, und speichert sie in Server-Protokollen. Das dient dem sicheren und stabilen Betrieb der Seite. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Seite). Soweit Daten in die USA übermittelt werden, geschieht dies auf Grundlage des EU-U.S. Data Privacy Framework und/oder von Standardvertragsklauseln (Art. 45, 46 DSGVO). Auf diese Verarbeitung habe ich keinen Einfluss und erhalte die Protokolldaten nicht. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub (GitHub Privacy Statement).</p>
+<h2>4. Lokaler Speicher (Profil, Favoriten, Bestwerte)</h2><p>Die Seite speichert im lokalen Speicher (localStorage) Ihres Browsers: Ihre Bestwerte in einzelnen Spielen sowie, wenn Sie diese Funktionen nutzen, ein Profil (Name und Farbe), Ihre Favoriten, die zuletzt gespielten Spiele und die Zahl der gestarteten Spiele. Diese Angaben bleiben auf Ihrem Gerät, werden nicht an mich oder Dritte übertragen und lassen sich im Profil über „Alle lokalen Daten löschen“ oder über die Browser-Einstellungen (Websitedaten löschen) entfernen. Der Zugriff dient allein den von Ihnen genutzten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG).</p><h2>4a. Online-Schach (optional)</h2><p>Nur wenn Sie im Schach den Modus „Online“ wählen, verbindet sich Ihr Browser mit einem Vermittlungsserver bei Cloudflare, Inc. (USA). Dabei wird technisch bedingt Ihre IP-Adresse verarbeitet. Der Server speichert einen Raumcode, eine zufällige Kennung und die Zugliste der Partie und löscht den Raum spätestens 24 Stunden nach der letzten Aktivität. Namen oder Konten gibt es nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. f DSGVO (Bereitstellung der von Ihnen gewählten Funktion). Ohne Nutzung des Online-Modus findet keine Verbindung statt. Die Kennung wird nur für die Dauer des Tabs im Browser (sessionStorage) gehalten, damit Sie nach einem Verbindungsabbruch in dieselbe Partie zurückkehren können.</p>
+<h2>5. Feedback per E-Mail</h2><p>Das Feedback-Formular überträgt selbst keine Daten. Es öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht an die in der Seite hinterlegte Adresse. Erst wenn Sie die E-Mail dort absenden, werden Ihre E-Mail-Adresse und Ihr Nachrichtentext über Ihren E-Mail-Anbieter an den Empfänger übertragen. Ich verwende diese Angaben nur, um Ihre Nachricht zu beantworten und die Seite zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h2>6. Speicherdauer</h2><p>Ich speichere keine personenbezogenen Daten. Die Speicherdauer der Server-Protokolle richtet sich nach den Vorgaben von GitHub.</p>
+<h2>7. Ihre Rechte</h2><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Behörde Ihres Wohnorts.</p>
+<h2>8. Verschlüsselung</h2><p>Die Seite wird über eine verschlüsselte HTTPS-Verbindung ausgeliefert.</p><p>Stand: November 2026</p><p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p></main></template>
+<script defer src="js/config.js?v=31"></script>
+<script defer src="js/thumbs/thumbs-basis.js?v=31"></script>
+<script defer src="js/core.js?v=31"></script>
+<script defer src="js/data/laender.js?v=31"></script>
+<script defer src="js/data/anleitungen.js?v=31"></script>
+<script defer src="js/ui.js?v=31"></script>
+<script defer src="js/games/schach.js?v=31"></script>
+<script defer src="js/games/vier-in-einer-reihe.js?v=31"></script>
+<script defer src="js/games/reversi.js?v=31"></script>
+<script defer src="js/games/muehle.js?v=31"></script>
+<script defer src="js/games/mancala.js?v=31"></script>
+<script defer src="js/games/tic-tac-toe.js?v=31"></script>
+<script defer src="js/games/ultimate-tic-tac-toe.js?v=31"></script>
+<script defer src="js/games/paare-finden.js?v=31"></script>
+<script defer src="js/games/kaestchen.js?v=31"></script>
+<script defer src="js/games/wuerfelkoenig.js?v=31"></script>
+<script defer src="js/games/blasenschuss.js?v=31"></script>
+<script defer src="js/games/block-blitz.js?v=31"></script>
+<script defer src="js/games/kaktoku.js?v=31"></script>
+<script defer src="js/games/shikaku.js?v=31"></script>
+<script defer src="js/games/gridilox.js?v=31"></script>
+<script defer src="js/games/nonogramm.js?v=31"></script>
+<script defer src="js/games/zahlenfusion.js?v=31"></script>
+<script defer src="js/games/blockfall.js?v=31"></script>
+<script defer src="js/games/minenfeld.js?v=31"></script>
+<script defer src="js/games/schiebepuzzle.js?v=31"></script>
+<script defer src="js/games/mahjong.js?v=31"></script>
+<script defer src="js/games/red-car-escape.js?v=31"></script>
+<script defer src="js/games/farbflut.js?v=31"></script>
+<script defer src="js/games/lichter-aus.js?v=31"></script>
+<script defer src="js/games/farbfolge.js?v=31"></script>
+<script defer src="js/games/flaggen-quiz.js?v=31"></script>
+<script defer src="js/games/woertle.js?v=31"></script>
+<script defer src="js/games/galgenmaennchen.js?v=31"></script>
+<script defer src="js/games/air-hockey.js?v=31"></script>
+<script defer src="js/games/flatterflug.js?v=31"></script>
+<script defer src="js/games/neon-dash.js?v=31"></script>
+<script defer src="js/games/spiral-sprung.js?v=31"></script>
+<script defer src="js/games/strassenhuepfer.js?v=31"></script>
+<script defer src="js/games/farbland.js?v=31"></script>
+<script defer src="js/games/schlangenjagd.js?v=31"></script>
+<script defer src="js/games/schlangen-arena.js?v=31"></script>
+<script defer src="js/games/color-slide.js?v=31"></script>
+<script defer src="js/games/jokerpoker.js?v=31"></script>
+<script defer src="js/games/steinbrecher.js?v=31"></script>
+<script defer src="js/games/turmbau.js?v=31"></script>
+<script defer src="js/games/reaktionstest.js?v=31"></script>
+<script defer src="js/games/tauziehen.js?v=31"></script>
+<script defer src="js/games/ballonwache.js?v=31"></script>
+<script defer src="js/games/poker.js?v=31"></script>
+<script defer src="js/games/vogelschleuder.js?v=31"></script>
+<script defer src="js/games/liniennetz.js?v=31"></script>
+<script defer src="js/games/tower-war.js?v=31"></script>
+<script defer src="js/games/schiffe-versenken.js?v=31"></script>
+<script defer src="js/games/usa-quiz.js?v=31"></script>
+<script defer src="js/games/schattenmass.js?v=31"></script>
+<script defer src="js/games/punkte-verbinden.js?v=31"></script>
+<script defer src="js/thumbs/punkte-verbinden.js?v=31"></script>
+<script defer src="js/games/vier-bilder.js?v=31"></script>
+<script defer src="js/games/sudoku.js?v=31"></script>
+<script defer src="js/games/tipp-tempo.js?v=31"></script>
+<script defer src="js/thumbs/mosaik.js?v=31"></script>
+<script defer src="js/features/freunde.js?v=31"></script>
+<script defer src="js/games/schach-raetsel.js?v=31"></script>
+<script defer src="js/games/felsenblitz.js?v=31"></script>
+<script defer src="js/games/blockade.js?v=31"></script>
+<script defer src="js/features/schach-uhr.js?v=31"></script>
+<script defer src="js/features/startseite-zusatz.js?v=31"></script>
+<script defer src="js/features/bewegung.js?v=31"></script>
+<script defer src="js/features/seitenwechsel.js?v=31"></script>
+<script defer src="js/games/same-game.js?v=31"></script>
+<script defer src="js/features/feinschliff.js?v=31"></script>
+<script defer src="js/features/bedienung.js?v=31"></script>
+<script defer src="js/features/farbschwaeche.js?v=31"></script>
+<script defer src="js/features/mehr-seite.js?v=31"></script>
+<script defer src="js/features/suche-filter.js?v=31"></script>
+<script defer src="js/games/wippkreise.js?v=31"></script>
+<script defer src="js/games/lampenfieber.js?v=31"></script>
+<script defer src="js/games/gerechte-torte.js?v=31"></script>
+<script defer src="js/games/schiefer-zeiger.js?v=31"></script>
+<script defer src="js/games/gegenecho.js?v=31"></script>
+<script defer src="js/thumbs/thumbs-neu.js?v=31"></script>
+<script defer src="js/thumbs/thumbs-weitere.js?v=31"></script>
+<script defer src="js/main.js?v=31"></script>
+<script defer src="js/features/rechtliches.js?v=31"></script>
+<script defer src="js/data/anleitungen-ergaenzt.js?v=31"></script>
+
+</body></html>
