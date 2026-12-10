@@ -16,3 +16,23 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .pfc button.on{background:#7c3aed;border-color:#a78bfa;color:#fff}
 .pfc small{opacity:.7;font-weight:600;margin-left:4px}
 .rw.pfx{display:none}
+
+/* ---- Nonogramm: Optik wie auf dem Vorschaubild (Indigo-Verlauf, freistehende runde Felder, gelbe Füllung, helle fette Zahlen) ---- */
+.ngo{padding:clamp(10px,2.4vw,20px);border-radius:24px;background:linear-gradient(135deg,#6366f1,#312e81);box-shadow:0 16px 40px #0008,inset 0 1px 0 #ffffff33;width:min(100%,calc((var(--dvh,100vh) - 270px)*var(--ar,1)),720px)}
+.ngcc,.ngrc,.ngb{gap:calc(var(--u)*.1)}
+.ngcl,.ngrl{border-radius:calc(var(--u)*.18)}
+.ngcl i,.ngrl i{font-weight:800;color:#c7d2fe;font-size:calc(var(--u)*.6)}
+.ngcl i{height:calc(var(--u)*.72)}
+.ngrl{gap:calc(var(--u)*.28);padding-right:calc(var(--u)*.22)}
+.ngcl.ok,.ngrl.ok{opacity:.35}
+.ngcl.hl,.ngrl.hl{background:#ffffff26}
+.ngb{background:none;box-shadow:none;border-radius:calc(var(--u)*.2);overflow:visible}
+.ngb.s10,.ngb.s15{background:conic-gradient(transparent 25%,#ffffff12 0 50%,transparent 0 75%,#ffffff12 0) 0 0/calc(var(--u)*10) calc(var(--u)*10)}
+.ngb:not(.solved) .ngc{background:#ffffff24;border-radius:calc(var(--u)*.18)}
+.ngb:not(.solved) .ngc.f{background:#ffd166}
+.ngb:not(.solved) .ngc.ngx{background:#ef476f}
+.ngc.c5r,.ngc.c5b,.ngc.c5r.c5b{box-shadow:none}
+.ngb .ngc[data-h]{box-shadow:inset 0 0 0 calc(var(--u)*.07) #5eead4}
+.ngc.m::after{color:#c7d2fe;font-weight:800;font-size:calc(var(--u)*.5)}
+.ngb.solved{background:none;overflow:hidden}
+.ngo:has(.ngb.solved) :is(.ngcc,.ngrc){gap:0}
