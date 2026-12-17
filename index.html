@@ -7330,6 +7330,32 @@ THUMBS['mahjong']='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg x
  .mdg-ui{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "wheel board" "hint side"}
 }
 
+/* Shop */
+.mdg-shopb{flex:none;min-height:62px;padding:0 22px;font-size:.95em;background:linear-gradient(#ffc83d 0 55%,#f09a0a 55%);border-color:#8a5a06}
+@media (min-width:700px) and (min-height:500px){.mdg-shopb{min-height:72px}}
+.mdg-modal .mdg-shp{width:min(94%,780px);height:min(calc(100% - 24px),700px);gap:10px;text-align:left;padding:12px}
+.mdg-shh{display:flex;align-items:center;gap:12px}
+.mdg-shh h2{flex:1;margin:0;font-size:1.5em;color:#3f3f3f}
+.mdg-shm{display:flex;align-items:center;gap:8px;font-size:1.15em;color:#3f3f3f}
+.mdg-shm .mdg-coin{filter:none}
+.mdg-modal .mdg-x{flex:none;width:64px;min-height:56px;padding:0;font-size:1.1em;background:linear-gradient(#ff6a55 0 55%,#d93b2a 55%);border-color:#7a1a10}
+.mdg-tabs{display:flex;gap:8px}
+.mdg-tabs button{flex:1;font:inherit;font-size:.72em;min-height:54px;padding:6px 4px;border:3px solid;border-color:#fff #555 #555 #fff;background:#9b9b9b;color:#fff;text-shadow:var(--ol);touch-action:manipulation;pointer-events:auto}
+.mdg-tabs .mdg-tab-on{background:#3d9bff;border-color:#9fd0ff #123e70 #123e70 #9fd0ff}
+.mdg-shl{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 4px 8px 2px;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mdg-note{font-size:max(12px,.66em);color:#555;font-weight:700;text-align:left}
+.mdg-it{display:flex;align-items:center;gap:12px;background:#dedede;border:3px solid;border-color:#777 #fff #fff #777;padding:10px;flex:none}
+.mdg-ic{flex:none;width:58px;height:58px;display:grid;place-items:center;font-size:1.7em;line-height:1;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737}
+.mdg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.mdg-tx b{font-size:max(14px,.82em);color:#222}
+.mdg-tx span{font-size:max(12px,.66em);color:#555;font-weight:700;line-height:1.25}
+.mdg-bb{flex:none;min-width:136px;min-height:62px;font-size:.82em;padding:4px 10px}
+.mdg-ok{flex:none;min-width:112px;text-align:center;color:#178a17;font-size:.8em}
+.mdg-rg{width:100%;height:36px;margin-top:6px;accent-color:#2fbf2f;touch-action:pan-x;pointer-events:auto}
+
+.mdg-shopm.mdg-open+.mdg-toast{top:auto;bottom:4%}
+.mdg-tx{overflow-wrap:anywhere}
+@media (max-width:600px){.mdg-bb{min-width:88px;min-height:50px;font-size:.72em;padding:2px 6px}.mdg-ok{min-width:70px;font-size:.7em}.mdg-ic{width:42px;height:42px;font-size:1.4em}.mdg-it{gap:8px;padding:8px}.mdg-modal .mdg-shp{width:98%}}
 /* Einbindung ins Spielezimmer */
 .mdgh{position:relative;width:100%;max-width:1500px;margin:0 auto;border-radius:18px;overflow:hidden;background:#58aeee;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 </style>
@@ -7386,8 +7412,8 @@ const CIMG=CRACK.map(u=>{const i=new Image();i.src=u;return i});
 
 /* ---------- 3) GAME ---------- */
 const Game={s:null,
- fresh(){return{money:0,lv:1,inv:[0,null,null,null,null,null,null,null,null],ring:Array(8).fill(null),bought:0,wall:null}},
- load(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.inv&&d.ring&&d.inv.length===9&&d.ring.length===8&&d.wall&&d.wall.length===COLS*ROWS){this.s=Object.assign(this.fresh(),d);const sn=this.s.snap;if(sn&&sn.ring&&sn.inv&&sn.ring.length===8&&sn.inv.length===9){this.s.ring=sn.ring.slice();this.s.inv=sn.inv.slice()}delete this.s.snap}}catch(e){}
+ fresh(){return{money:0,lv:1,inv:[0,null,null,null,null,null,null,null,null],ring:Array(8).fill(null),bought:0,wall:null,pu:{},up:{d:0,u:0,c:0},st:0,dial:0,spd:1}},
+ load(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.inv&&d.ring&&d.inv.length===9&&d.ring.length===8&&d.wall&&d.wall.length===COLS*ROWS){this.s=Object.assign(this.fresh(),d);this.s.up=Object.assign({d:0,u:0,c:0},d.up);this.s.pu=Object.assign({},d.pu);if(d.fly){this.s.money+=10000}delete this.s.fly;const sn=this.s.snap;if(sn&&sn.ring&&sn.inv&&sn.ring.length===8&&sn.inv.length===9){this.s.ring=sn.ring.slice();this.s.inv=sn.inv.slice();if(sn.wall&&sn.wall.length===COLS*ROWS)this.s.wall=sn.wall}delete this.s.snap}}catch(e){}
   if(!this.s){this.s=this.fresh();this.newWall()}},
  save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(this.s))}catch(e){}},
  reset(){this.s=this.fresh();this.newWall();this.save()},
@@ -7401,8 +7427,8 @@ const Game={s:null,
   this.set(a,B);this.set(b,A);return'swap'},
  price(){return Math.ceil(50*Math.pow(1.1,this.s.bought))},
  buy(){const p=this.price(),i=this.s.inv.indexOf(null);if(this.s.money<p)return'money';if(i<0)return'full';
-  this.s.money-=p;this.s.bought++;this.s.inv[i]=0;return i},
- endRound(){this.s.ring=Array(8).fill(null);if(!KEEP_BOARD)this.s.inv=Array(9).fill(null);if(!this.s.inv.some(v=>v!=null))this.s.inv[0]=0},
+  this.s.money-=p;this.s.bought++;this.s.inv[i]=this.s.st||0;return i},
+ endRound(){this.s.ring=Array(8).fill(null);if(!KEEP_BOARD)this.s.inv=Array(9).fill(null);if(!this.s.inv.some(v=>v!=null))this.s.inv[0]=this.s.st||0},
  left(){return this.s.wall.filter(Boolean).length}};
 
 /* ---------- 4) UI (Canvas-Welt + DOM-Oberfläche) ---------- */
@@ -7444,26 +7470,31 @@ function tap(l){if(!sel){if(Game.get(l)!=null){sel=l;paint()}return}
  const s=sel;sel=null;act(Game.move(s,l),l)}
 
 /* --- Runde --- */
+function boosts(s){const u=s.up,p=s.pu||{},d=1+u.d*.01+(p.d?.10:0),du=1+u.u*.01+(p.u?.10:0),c=1+u.c*.01+(p.c?.15:0),sp=(s.dial?s.spd||1:1)*(p.s?1.2:1),t=[];
+ if(d>1.0001)t.push('Schaden +'+Math.round((d-1)*100)+'%');if(du>1.0001)t.push('Haltbar +'+Math.round((du-1)*100)+'%');if(c>1.0001)t.push('Münzen +'+Math.round((c-1)*100)+'%');if(Math.abs(sp-1)>.001)t.push('Tempo ×'+sp.toFixed(1));
+ return{d:d,u:du,c:c,s:sp,t:t.join(' · ')}}
 function start(){const s=Game.s;if(!s.ring.some(v=>v!=null)){toast('Rüste zuerst eine Spitzhacke aus!');return}
- sel=null;s.snap={ring:s.ring.slice(),inv:s.inv.slice()};Game.save();
- Object.assign(P,{on:true,x:300,y:430,tx:300,ty:430,rot:0,cd:Array(8).fill(0),dur:s.ring.map(t=>t==null?0:TIERS[t].u),parts:[],fl:[],earn:0,left:Game.left(),endT:0,hold:false,t:0,sh:0});
+ sel=null;s.snap={ring:s.ring.slice(),inv:s.inv.slice(),wall:JSON.parse(JSON.stringify(s.wall))};Game.save();
+ const bo=boosts(s),dm=s.ring.map(t=>t==null?0:Math.ceil(TIERS[t].u*bo.u));
+ Object.assign(P,{on:true,x:300,y:430,tx:300,ty:430,rot:0,cd:Array(8).fill(0),dur:dm.slice(),dm:dm,dmg:bo.d,dura:bo.u,coin:bo.c,spd:bo.s,bs:bo.t,parts:[],fl:[],earn:0,left:Game.left(),endT:0,hold:false,t:0,sh:0});
  root.classList.add('mdg-playing')}
-function finish(clear){P.on=false;P.hold=false;const e=P.earn,s=Game.s,sn=s.snap;delete s.snap;
+function finish(clear){P.on=false;P.hold=false;const e=P.earn,s=Game.s,sn=s.snap;delete s.snap;s.pu={};
  if(clear||!sn)Game.endRound();else{s.ring=sn.ring.slice();s.inv=sn.inv.slice()}let t,m;
  if(clear){s.lv++;s.bought=0;Game.newWall();t='Level geschafft!';m='+'+e+' Münzen in dieser Runde. Weiter zu Level '+s.lv+'.'}
- else{Game.newWall();t='Runde vorbei';m='+'+e+' Münzen. Du behältst deine Spitzhacken, Level '+s.lv+' beginnt wieder von vorne.'}
+ else{if(sn&&sn.wall&&sn.wall.length===COLS*ROWS)s.wall=sn.wall;else Game.newWall();t='Runde vorbei';m='+'+e+' Münzen. Du behältst deine Spitzhacken. Level '+s.lv+' ist wieder genau wie am Anfang.'}
  Game.save();root.classList.remove('mdg-playing');paint();modal(t,m)}
 function fx(x,y,k,n){for(let i=0;i<n;i++)P.parts.push({x:x,y:y,vx:(Math.random()-.5)*420,vy:-Math.random()*380,r:Math.random()*6,k:k,s:14+Math.random()*10,l:1})}
 function step(dt){const s=Game.s;P.t+=dt;
  P.tx=Math.max(70,Math.min(1530,P.tx));P.ty=Math.max(70,Math.min(GY-50,P.ty));
- const k=Math.min(1,10*dt);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;P.rot+=2.6*dt;
+ const k=Math.min(1,10*dt);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+ P.rot+=2.6*dt*P.spd;
  let alive=0;
  for(let i=0;i<8;i++){const t=s.ring[i];if(t==null)continue;alive++;if((P.cd[i]-=dt)>0)continue;
   const a=P.rot+i*Math.PI/4;
   for(const R of[84,104]){const px=P.x+Math.cos(a)*R,py=P.y+Math.sin(a)*R,cx=Math.floor((px-X0)/BS),cy=Math.floor((py-Y0)/BS);
    if(cx<0||cy<0||cx>=COLS||cy>=ROWS)continue;const idx=cy*COLS+cx,b=s.wall[idx];if(!b)continue;
-   P.cd[i]=.22;b.hp-=TIERS[t].p;b.f=T;fx(px,py,b.k,3);
-   if(b.hp<=0){s.wall[idx]=null;P.left--;s.money+=b.v;P.earn+=b.v;P.sh=.15;const bx=X0+(cx+.5)*BS,by=Y0+(cy+.5)*BS;fx(bx,by,b.k,10);P.fl.push({x:bx,y:by,t:1,s:'+'+b.v})}
+   P.cd[i]=.22;b.hp-=TIERS[t].p*P.dmg;b.f=T;fx(px,py,b.k,3);
+   if(b.hp<=0){s.wall[idx]=null;P.left--;const q=Math.max(1,Math.round(b.v*P.coin));s.money+=q;P.earn+=q;P.sh=.15;const bx=X0+(cx+.5)*BS,by=Y0+(cy+.5)*BS;fx(bx,by,b.k,10);P.fl.push({x:bx,y:by,t:1,s:'+'+q})}
    if(--P.dur[i]<=0){s.ring[i]=null;fx(px,py,'pick'+t,8)}
    break}}
  if(!P.left)return finish(true);
@@ -7498,7 +7529,7 @@ function drawPlay(){const d=V.d,k=P.sh>0?P.sh*40:0,sx=(Math.random()-.5)*k*V.sc,
  ctx.save();ctx.translate(P.x,P.y);
  for(let i=0;i<8;i++){const t=Game.s.ring[i];ctx.save();ctx.rotate(P.rot+i*Math.PI/4);
   ctx.fillStyle='#17a6a0';ctx.fillRect(28,-6,18,12);ctx.fillStyle='#b07a58';ctx.fillRect(46,-6,34,12);
-  if(t!=null){ctx.translate(86,0);ctx.rotate(Math.PI/4);ctx.globalAlpha=P.dur[i]<TIERS[t].u*.2&&((T*8)|0)%2?.45:1;ctx.drawImage(IMG['pick'+t],-40,-40,80,80)}
+  if(t!=null){ctx.translate(86,0);ctx.rotate(Math.PI/4);ctx.globalAlpha=P.dur[i]<P.dm[i]*.2&&((T*8)|0)%2?.45:1;ctx.drawImage(IMG['pick'+t],-40,-40,80,80)}
   ctx.restore()}
  ctx.drawImage(IMG.head,-38,-38,76,76);ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeRect(-38,-38,76,76);ctx.restore();
  for(const p of P.parts){ctx.save();ctx.globalAlpha=Math.min(1,p.l*2);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.drawImage(IMG[p.k],-p.s/2,-p.s/2,p.s,p.s);ctx.restore()}
@@ -7508,12 +7539,13 @@ function drawPlay(){const d=V.d,k=P.sh>0?P.sh*40:0,sx=(Math.random()-.5)*k*V.sc,
  ctx.setTransform(d,0,0,d,0,0);const s=Math.round(Math.max(58,Math.min(82,V.cw*.058))),gp=6,x0=(V.cw-(8*s+7*gp))/2,y0=V.ch-s-24;
  for(let i=0;i<8;i++){const x=x0+i*(s+gp),t=Game.s.ring[i];
   ctx.fillStyle='#8b8b8b';ctx.fillRect(x,y0,s,s);ctx.fillStyle='#373737';ctx.fillRect(x,y0,s,3);ctx.fillRect(x,y0,3,s);ctx.fillStyle='#fff';ctx.fillRect(x,y0+s-3,s,3);ctx.fillRect(x+s-3,y0,3,s);
-  if(t!=null){const f=Math.max(0,P.dur[i]/TIERS[t].u);ctx.drawImage(IMG['pick'+t],x+s*.07,y0-s*.03,s*.86,s*.86);ctx.fillStyle='#000';ctx.fillRect(x+6,y0+s-13,s-12,7);ctx.fillStyle='hsl('+f*110+',80%,50%)';ctx.fillRect(x+7,y0+s-12,(s-14)*f,5)}}
+  if(t!=null){const f=Math.min(1,Math.max(0,P.dur[i]/P.dm[i]));ctx.drawImage(IMG['pick'+t],x+s*.07,y0-s*.03,s*.86,s*.86);ctx.fillStyle='#000';ctx.fillRect(x+6,y0+s-13,s-12,7);ctx.fillStyle='hsl('+f*110+',80%,50%)';ctx.fillRect(x+7,y0+s-12,(s-14)*f,5)}}
+ if(P.bs){ctx.font='900 18px "Courier New",monospace';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#000';ctx.fillStyle='#fff';ctx.strokeText(P.bs,V.cw/2,y0-14);ctx.fillText(P.bs,V.cw/2,y0-14)}
  ctx.font='900 24px "Courier New",monospace';ctx.lineJoin='round';ctx.lineWidth=5;ctx.fillStyle='#fff';
  if(P.t<5){ctx.globalAlpha=Math.min(1,(5-P.t));ctx.strokeText('Finger ziehen = Körper bewegen',V.cw/2,V.ch*.22);ctx.fillText('Finger ziehen = Körper bewegen',V.cw/2,V.ch*.22);ctx.globalAlpha=1}
  if(P.hold){ctx.strokeStyle='rgba(255,255,255,.8)';ctx.fillStyle='rgba(255,255,255,.18)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(P.fx,P.fy,34,0,6.3);ctx.fill();ctx.stroke()}}
 
-function tutor(){const s=Game.s,all=[];s.inv.forEach((v,i)=>{if(v!=null)all.push({t:'inv',i:i,v:v})});s.ring.forEach((v,i)=>{if(v!=null)all.push({t:'ring',i:i,v:v})});
+function tutor(){const s=Game.s,all=[];if(s.lv>3)return null;s.inv.forEach((v,i)=>{if(v!=null)all.push({t:'inv',i:i,v:v})});s.ring.forEach((v,i)=>{if(v!=null)all.push({t:'ring',i:i,v:v})});
  if(!s.ring.some(v=>v!=null)&&all.length)return{a:all[0],b:{t:'ring',i:0},m:'Steck diese coole neue Spitzhacke in meine Hand!'};
  for(let x=0;x<all.length;x++)for(let y=x+1;y<all.length;y++)if(all[x].v===all[y].v&&all[x].v<5)return{a:all[x],b:all[y],m:'Gleiche Spitzhacken kannst du direkt in meinen Händen verschmelzen!'};
  return null}
@@ -7522,12 +7554,49 @@ function hud(){const s=Game.s,left=P.on?P.left:Game.left(),tot=COLS*ROWS;setT(r.
  if(P.on){if(fk!==''){fk='';if(fa){fa.cancel();fa=null}r.fin.style.display='none'}return}
  setT(r.lvb,'LEVEL '+s.lv);setT(r.sub,'Blöcke '+left+'/'+tot);
  const pr=Game.price(),n=s.ring.filter(v=>v!=null).length,v=sel?Game.get(sel):null,tu=tutor();
- setT(r.price,fmt(pr));r.buy.classList.toggle('mdg-cant',s.money<pr);r.go.classList.toggle('mdg-dim',!n);
+ setT(r.price,fmt(pr));setT(r.shmoney,fmt(s.money));if(r.bico._k!==s.st){r.bico._k=s.st;r.bico.style.backgroundImage=url('pick'+(s.st||0))}
+ r.buy.classList.toggle('mdg-cant',s.money<pr);r.go.classList.toggle('mdg-dim',!n);
  setT(r.ht,v!=null?TIERS[v].n+'-Spitzhacke: '+TIERS[v].p+' Schaden, hält '+TIERS[v].u+' Treffer'+(v<5?'. Gleiche verschmelzen!':''):tu?tu.m:'Schaffe alle Blöcke in einer Runde, dann kommt Level '+(s.lv+1)+'!');
- const sh=!sel&&!(dn&&dn.drag)&&!r.modal.classList.contains('mdg-open')?tu:null,key=sh?sh.a.t+sh.a.i+'>'+sh.b.t+sh.b.i:'';
+ const sh=!sel&&!(dn&&dn.drag)&&!r.modal.classList.contains('mdg-open')&&!r.shopm.classList.contains('mdg-open')?tu:null,key=sh?sh.a.t+sh.a.i+'>'+sh.b.t+sh.b.i:'';
  if(key!==fk){fk=key;if(fa){fa.cancel();fa=null}r.fin.style.display=sh?'block':'none';
   if(sh){const A=ctr(slotEl(sh.a)),B=ctr(slotEl(sh.b)),w=r.fin.offsetWidth||72,kf=(q,o,off)=>({left:q[0]-w*.44+'px',top:q[1]-w*.04+'px',opacity:o,offset:off});
    fa=r.fin.animate([kf(A,0),kf(A,1,.15),kf(A,1,.3),kf(B,1,.75),kf(B,0)],{duration:2200,iterations:Infinity})}}}
+
+/* --- Shop --- */
+const COINH=()=>'<span class="mdg-coin" style="background-image:'+url('coin')+'"></span>';
+const PUS=[{k:'d',ic:'⚔️',n:'Kraft-Trank',d:'+10% Schaden – hält 1 Runde',c:120},
+ {k:'u',ic:'🛡️',n:'Zäh-Trank',d:'+10% Haltbarkeit – hält 1 Runde',c:120},
+ {k:'c',ic:'💰',n:'Gold-Rausch',d:'+15% Münzen – hält 1 Runde',c:150},
+ {k:'s',ic:'🌀',n:'Turbo-Dreher',d:'Rad dreht 20% schneller – hält 1 Runde',c:100}];
+const UPS=[{k:'d',ic:'⚔️',n:'Schärfe',d:'+1% Schaden pro Stufe',c:400},
+ {k:'u',ic:'🛡️',n:'Härtung',d:'+1% Haltbarkeit pro Stufe',c:400},
+ {k:'c',ic:'💰',n:'Glückssucher',d:'+1% Münzen pro Stufe',c:500}];
+const UPMAX=100,STC=[2000,20000,200000,2000000],DIALC=800;
+let tab='pu';
+const puCost=p=>Math.ceil(p.c*(1+.5*(Game.s.lv-1)));
+const upCost=(u,l)=>Math.ceil(u.c*Math.pow(1.12,l));
+const spdTxt=v=>'×'+(+v).toFixed(1).replace('.',',');
+function bb(act,cost){return'<button class="mdg-btn mdg-bb'+(Game.s.money>=cost?'':' mdg-cant')+'" data-act="'+act+'">'+COINH()+fmt(cost)+'</button>'}
+function it(ic,n,d,right,extra){return'<div class="mdg-it"><div class="mdg-ic">'+ic+'</div><div class="mdg-tx"><b>'+n+'</b><span>'+d+'</span>'+(extra||'')+'</div>'+right+'</div>'}
+function renderShop(){const s=Game.s;let h='';
+ root.querySelectorAll('.mdg-tabs button').forEach(b=>b.classList.toggle('mdg-tab-on',b.dataset.tab===tab));
+ if(tab==='pu'){h+='<div class="mdg-note">Gilt nur für die nächste Runde – egal ob du das Level schaffst oder nicht. Die Preise steigen mit dem Level.</div>';
+  PUS.forEach(p=>{h+=it(p.ic,p.n,p.d,s.pu[p.k]?'<div class="mdg-ok">Bereit ✓</div>':bb('pu:'+p.k,puCost(p)))})}
+ else if(tab==='up'){h+='<div class="mdg-note">Bleibt für immer – aber teuer: jede Stufe bringt nur +1%.</div>';
+  UPS.forEach(u=>{const l=s.up[u.k];h+=it(u.ic,u.n+' · Stufe '+l+'/'+UPMAX,u.d+' (jetzt +'+l+'%)',l>=UPMAX?'<div class="mdg-ok">Max ✓</div>':bb('up:'+u.k,upCost(u,l)))})}
+ else{const st=s.st||0;h+='<div class="mdg-note">Einmal kaufen, für immer behalten.</div>';
+  if(st<4)h+=it('⛏️','Start: '+TIERS[st+1].n+'-Spitzhacke','Jeder Kauf im Spiel gibt dir ab sofort eine '+TIERS[st+1].n+'-Spitzhacke'+(st?' (jetzt: '+TIERS[st].n+')':''),bb('st',STC[st]));
+  else h+=it('⛏️','Start: '+TIERS[4].n+'-Spitzhacke','Jeder Kauf gibt dir eine Diamant-Spitzhacke','<div class="mdg-ok">Alles ✓</div>');
+  if(!s.dial)h+=it('🌀','Dreh-Regler','Schaltet einen Regler frei, mit dem du einstellst, wie schnell sich das Rad dreht.',bb('dial',DIALC));
+  else h+=it('🌀','Dreh-Tempo '+spdTxt(s.spd||1),'Wie schnell sich das Rad dreht (0,5× bis 2×).','<div class="mdg-ok">Freigeschaltet ✓</div>','<input class="mdg-rg" type="range" min="5" max="20" step="1" value="'+Math.round((s.spd||1)*10)+'" data-sl>')}
+ r.shl.innerHTML=h;setT(r.shmoney,fmt(s.money))}
+function shopBuy(a){const s=Game.s;let c,m;
+ if(a.indexOf('pu:')===0){const p=PUS.find(x=>x.k===a.slice(3));if(!p||s.pu[p.k])return;c=puCost(p);if(s.money<c)return toast('Nicht genug Münzen!');s.pu[p.k]=1;m=p.n+' ist bereit für die nächste Runde!'}
+ else if(a.indexOf('up:')===0){const u=UPS.find(x=>x.k===a.slice(3));if(!u)return;const l=s.up[u.k];if(l>=UPMAX)return;c=upCost(u,l);if(s.money<c)return toast('Nicht genug Münzen!');s.up[u.k]=l+1;m=u.n+' ist jetzt auf Stufe '+(l+1)}
+ else if(a==='st'){const st=s.st||0;if(st>=4)return;c=STC[st];if(s.money<c)return toast('Nicht genug Münzen!');s.st=st+1;m='Ab jetzt gibt jeder Kauf eine '+TIERS[s.st].n+'-Spitzhacke!'}
+ else if(a==='dial'){if(s.dial)return;c=DIALC;if(s.money<c)return toast('Nicht genug Münzen!');s.dial=1;s.spd=1;m='Dreh-Regler freigeschaltet!'}
+ else return;
+ s.money-=c;Game.save();renderShop();toast(m,1800)}
 function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;
  if(P.on)step(dt);upd(dt);if(P.on)drawPlay();else if(((fr=(fr+1)|0)&1)===0)drawPrep();hud()}
 function resize(){const b=root.getBoundingClientRect(),d=Math.max(1,Math.min(2,window.devicePixelRatio||1,Math.sqrt(3.4e6/Math.max(1,b.width*b.height)))),sc=Math.min(b.width/1600,b.height/900);
@@ -7549,30 +7618,38 @@ function bind(){
  on(window,'pointerup',()=>{if(P.on){P.hold=false;return}if(!dn)return;const d=dn;dn=null;
   if(d.drag){const t=over;clean();if(t)act(Game.move(d.l,loc(t)),loc(t));else paint()}else tap(d.l)});
  on(window,'pointercancel',()=>{dn=null;P.hold=false;clean();paint()});
- on(r.go,'click',start);on(r.help,'click',()=>modal('So geht es','Rüste Spitzhacken in die 8 Hände des Körpers aus. Zwei gleiche Spitzhacken verschmelzen zur nächsten Stufe. Nach START bewegst du den Körper mit dem Finger, die Spitzhacken drehen sich, bauen Blöcke ab und gehen dabei kaputt. Schaffst du alle Blöcke in einer Runde, kommt das nächste Level. Münzen behältst du.'));on(r.end,'click',()=>{if(P.on)finish(false)});on(r.mok,'click',()=>r.modal.classList.remove('mdg-open'));
+ on(r.go,'click',start);on(r.help,'click',()=>modal('So geht es','Rüste Spitzhacken in die 8 Hände des Körpers aus. Zwei gleiche Spitzhacken verschmelzen zur nächsten Stufe. Nach START bewegst du den Körper mit dem Finger, die Spitzhacken drehen sich, bauen Blöcke ab und gehen dabei kaputt. Schaffst du alle Blöcke in einer Runde, kommt das nächste Level. Münzen behältst du. Im Shop kaufst du Power-Ups, Upgrades und Extras.'));on(r.end,'click',()=>{if(P.on)finish(false)});on(r.mok,'click',()=>r.modal.classList.remove('mdg-open'));
  on(r.am,'click',()=>{sel=null;const n=Game.autoMerge();paint();Game.save();toast(n?n+'× verschmolzen':'Nichts zu verschmelzen')});
  on(r.ae,'click',()=>{sel=null;const n=Game.autoEquip();paint();Game.save();toast(n?'Beste Spitzhacken ausgerüstet':'Nichts zum Ausrüsten')});
  on(r.buy,'click',()=>{const res=Game.buy();
   if(res==='money')toast('Nicht genug Münzen!');else if(res==='full')toast('Board voll: erst verschmelzen!');
   else{paint();const c=ctr(slotEl({t:'inv',i:res}));spark(c[0],c[1],'#c69c5a',8,8);Game.save()}});
+ on(r.shopb,'click',()=>{sel=null;renderShop();r.shopm.classList.add('mdg-open')});
+ on(r.shx,'click',()=>r.shopm.classList.remove('mdg-open'));
+ on(r.shopm,'click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;renderShop();r.shl.scrollTop=0;return}
+  const b=e.target.closest('[data-act]');if(b){shopBuy(b.dataset.act);return}if(e.target===r.shopm)r.shopm.classList.remove('mdg-open')});
+ on(r.shl,'input',e=>{if(!e.target.matches('[data-sl]'))return;const v=+e.target.value/10;Game.s.spd=v;const b=e.target.closest('.mdg-it').querySelector('b');b.textContent='Dreh-Tempo '+spdTxt(v)});
+ on(r.shl,'change',()=>Game.save());
  on(window,'resize',resize);on(document,'visibilitychange',()=>Game.save());on(window,'pagehide',()=>Game.save());
  const iv=setInterval(()=>Game.save(),5000);off.push(()=>clearInterval(iv))}
 function mount(el){unmount();root=el;root.classList.add('mdg-root');off=[];sel=dn=gh=over=fa=null;fk='';T=0;last=0;
- P={on:false,x:300,y:430,tx:300,ty:430,rot:0,cd:[],dur:[],parts:[],fl:[],earn:0,left:0,endT:0,hold:false,ox:0,oy:0,fx:0,fy:0,t:0,sh:0};
+ P={on:false,x:300,y:430,tx:300,ty:430,rot:0,cd:[],dur:[],dm:[],dmg:1,dura:1,coin:1,spd:1,bs:'',parts:[],fl:[],earn:0,left:0,endT:0,hold:false,ox:0,oy:0,fx:0,fy:0,t:0,sh:0};
  const coin='<span class="mdg-coin" style="background-image:'+url('coin')+'"></span>';
  root.innerHTML='<canvas class="mdg-cv"></canvas><div class="mdg-ui">'+
- '<div class="mdg-top"><button class="mdg-btn mdg-help" data-r="help">?</button><div class="mdg-lvbox"><div data-r="lvl"></div><div class="mdg-prog"><i data-r="prog"></i></div></div><button class="mdg-btn mdg-end" data-r="end">Beenden</button><div class="mdg-money"><span data-r="money"></span>'+coin+'</div></div>'+
+ '<div class="mdg-top"><button class="mdg-btn mdg-help" data-r="help">?</button><button class="mdg-btn mdg-shopb mdg-pp" data-r="shopb">🛒 SHOP</button><div class="mdg-lvbox"><div data-r="lvl"></div><div class="mdg-prog"><i data-r="prog"></i></div></div><button class="mdg-btn mdg-end" data-r="end">Beenden</button><div class="mdg-money"><span data-r="money"></span>'+coin+'</div></div>'+
  '<div class="mdg-pp mdg-wcell"><div class="mdg-wheel" data-r="wheel"></div></div>'+
  '<div class="mdg-pp mdg-bcell"><div class="mdg-board" data-r="inv" style="background-image:'+url('planks')+'"></div></div>'+
  '<div class="mdg-pp mdg-hint"><div class="mdg-hh" style="background-image:'+url('head')+'"></div><b>TIPP</b><span data-r="ht"></span></div>'+
  '<div class="mdg-pp mdg-side"><div class="mdg-lvbig" data-r="lvb"></div><div class="mdg-sub" data-r="sub"></div><button class="mdg-btn mdg-go" data-r="go">START</button>'+
- '<button class="mdg-btn mdg-shop" data-r="buy"><i class="mdg-ico" style="background-image:'+url('pick0')+'"></i>'+coin+'<span data-r="price"></span></button>'+
+ '<button class="mdg-btn mdg-shop" data-r="buy"><i class="mdg-ico" data-r="bico" style="background-image:'+url('pick0')+'"></i>'+coin+'<span data-r="price"></span></button>'+
  '<div class="mdg-tools"><button class="mdg-btn mdg-tool" data-r="am">Auto-Merge</button><button class="mdg-btn mdg-tool" data-r="ae">Auto-Ausrüsten</button></div></div>'+
  '<div class="mdg-finger" data-r="fin" style="background-image:'+url('hand')+'"></div>'+
  '<div class="mdg-modal" data-r="modal"><div class="mdg-pnl"><h2 data-r="mt"></h2><p data-r="mb"></p><button class="mdg-btn mdg-go" data-r="mok">Weiter</button></div></div>'+
+ '<div class="mdg-modal mdg-shopm" data-r="shopm"><div class="mdg-pnl mdg-shp"><div class="mdg-shh"><h2>SHOP</h2><div class="mdg-shm"><span data-r="shmoney"></span>'+coin+'</div><button class="mdg-btn mdg-x" data-r="shx">✕</button></div>'+
+ '<div class="mdg-tabs"><button data-tab="pu">Power-Ups</button><button data-tab="up">Investments</button><button data-tab="one">Einmalkäufe</button></div><div class="mdg-shl" data-r="shl"></div></div></div>'+
  '<div class="mdg-toast" data-r="toast"></div></div>';
  cv=root.querySelector('canvas');ctx=cv.getContext('2d');
- r={};['lvl','prog','end','help','money','wheel','inv','ht','lvb','sub','go','buy','price','am','ae','fin','modal','mt','mb','mok','toast'].forEach(k=>r[k]=$(k));
+ r={};['lvl','prog','end','help','money','wheel','inv','ht','lvb','sub','go','buy','price','am','ae','fin','modal','mt','mb','mok','toast','shopb','shopm','shx','shl','shmoney','bico'].forEach(k=>r[k]=$(k));
  for(let i=0;i<8;i++){const arm=document.createElement('div');arm.className='mdg-arm';arm.style.transform='translateY(-50%) rotate('+(i*45-90)+'deg)';r.wheel.appendChild(arm)}
  const h=document.createElement('div');h.className='mdg-head';h.style.backgroundImage=url('head');r.wheel.appendChild(h);
  for(let i=0;i<8;i++){const a=i*Math.PI/4,d=document.createElement('div');d.className='mdg-slot';d.dataset.t='ring';d.dataset.i=i;
